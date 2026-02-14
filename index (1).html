@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Notificación!<3</title>
+
+    <style>
+        body {
+            background-color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card,
+        .cat-card {
+            width: 360px;
+            background: white;
+            border: 3px solid #fdb5c3;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(255, 192, 203, 0.4);
+            text-align: center;
+            position: absolute;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .visible {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 2;
+        }
+
+        .header-bar {
+            width: 100%;
+            height: 28px;
+            background: #aec289;
+            border-radius: 10px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 0 10px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        .header-bar span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #f4dbdb;
+            margin-right: 6px;
+        }
+
+        h2 {
+            color: #f4dbdb;
+            font-size: 18px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .highlight {
+            color:#f4dbdb;
+            font-weight: 600;
+        }
+
+        .ok-button,
+        .buttons button {
+            margin-top: 15px;
+            padding: 6px 20px;
+            background-color: #fdf1f6;
+            border: 2px solid #aec289;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        img {
+            width: 100px;
+            margin: 15px 0;
+        }
+
+        .footer {
+            font-size: 12px;
+            margin-top: 15px;
+            color: #fdb5c3;
+        }
+
+        .heart-line {
+            font-size: 12px;
+            color: #aec289;
+            margin: 15px 0;
+        }
+
+        #reminderCard h2,
+        #reminderCard p {
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cat-card visible" id="catCard">
+        <div class="header-bar">
+            <span></span><span></span><span></span>
+        </div>
+        <h2>HOLAA!</h2>
+        <img src="https://i.pinimg.com/736x/ba/22/a1/ba22a11edab9672a599317d08a6038eb.jpg" alt="Cute Cat">
+        <p>No <span class="highlight">OLVIDES</span> abrir esta notificación</p>
+        <button class="ok-button" onclick="showReminder()">ABRIR</button>
+        <div class="footer">( Made by fey)</div>
+    </div>
+
+    <div class="card" id="reminderCard">
+        <div class="header-bar">
+            <span></span><span></span><span></span>
+        </div>
+        <h2>DEAR MARIO...</h2>
+        <p>
+            Muchas gracias por compartir tus momentos conmigo. Durante este tiempo se ha vuelto algo muy bonito.
+            Poco a poco entre risas, juegos, buenos días y buenas noches... te convertiste en alguien muy especial para mi.
+            Me gusta la forma en la que podemos hablar y compartir cosas simples <3
+    
+        </p>
+        <p>
+            Gracias por este tiempo, por la confianza y por ser tan tú conmigo.
+            No sé qué venga después pero en este momento me siento feliz y eso ya significa mucho. 
+    
+            🍓ྀི
+        </p>
+        Con cariño Fey <3
+
+
+        </p>
+        <div class="heart-line">❤</div>
+        <div class="buttons">
+            <button onclick="showCat()">Regresar</button>
+        </div>
+        <div class="footer">( Made by fey )</div>
+    </div>
+
+    <script>
+        function showReminder() {
+            document.getElementById("catCard").classList.remove("visible");
+            document.getElementById("reminderCard").classList.add("visible");
+        }
+
+        function showCat() {
+            document.getElementById("reminderCard").classList.remove("visible");
+            document.getElementById("catCard").classList.add("visible");
+        }
+    </script>
+
+</body>
+
+</html>
